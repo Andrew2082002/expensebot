@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Expense Tracker Mini App</title>
+<style>
+  body {
+    background-color: #121212;
+    color: #fff;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    margin: 0; padding: 0;
+  }
+  .header {
+    text-align: center;
+    padding: 24px 0 12px 0;
+    font-weight: 700;
+    font-size: 22px;
+  }
+  .total-expense {
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  #chart {
+    width: 280px;
+    height: 280px;
+    margin: 0 auto 32px auto;
+  }
+  .buttons {
+    display: flex;
+    justify-content: space-around;
+    margin: 0 16px 32px 16px;
+  }
+  .btn {
+    flex: 1;
+    margin: 0 6px;
+    background-color: #242424;
+    border-radius: 12px;
+    padding: 12px 0;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s ease;
+  }
+  .btn:hover {
+    background-color: #3a3a3a;
+  }
+</style>
+</head>
+<body>
+  <div class="header">Total Expense</div>
+  <div class="total-expense" id="totalAmount">$2,690</div>
+  <canvas id="chart"></canvas>
+
+  <div class="buttons">
+    <div class="btn" id="btnAdd">Add</div>
+    <div class="btn" id="btnTotal">Total</div>
+    <div class="btn" id="btnPrevMonth">Show Previous Month</div>
+    <div class="btn" id="btnSelectMonth">Select Month</div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    // Sample data for pie chart
+    const data = {
+      labels: ["Home", "Taxi", "Food", "Entertainment", "Other"],
+      datasets: [{
+        data: [1000, 500, 400, 300, 490],
+        backgroundColor: [
+          "#ff6384",
+          "#36a2eb",
+          "#ffcd56",
+          "#4bc0c0",
+          "#9966ff"
+        ],
+        hoverOffset: 30
+      }]
+    };
+
+    const config = {
+      type: "doughnut",
+      data: data,
+      options: {
+        cutout: "70%",
+        plugins: {
+          legend: {
+            display: true,
+            position: "bottom",
+            labels: {
+              color: "#ddd",
+              font: { size: 14 }
+            }
+          },
+          tooltip: {
+            enabled: true,
+            backgroundColor: "#222"
+          }
+        }
+      }
+    };
+
+    const ctx = document.getElementById("chart").getContext("2d");
+    new Chart(ctx, config);
+
+    // Button event placeholders
+    document.getElementById("btnAdd").onclick = () => alert("Add expense clicked");
+    document.getElementById("btnTotal").onclick = () => alert("Show total clicked");
+    document.getElementById("btnPrevMonth").onclick = () => alert("Show previous month clicked");
+    document.getElementById("btnSelectMonth").onclick = () => alert("Select month clicked");
+  </script>
+</body>
+</html>
